@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avenue Nails & Hair Studio | Valencia</title>
+  <meta name="description" content="Salón de uñas y peluquería premium en el corazón de Valencia. Manicura, pedicura, extensiones y peluquería profesional.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    :root {
+      --green:      #1A3A28;
+      --green-light:#2A5440;
+      --green-dark: #0F2318;
+      --cream:      #F5F0E8;
+      --cream-dark: #EDE6D8;
+      --gold:       #C5A558;
+      --gold-light: #D4BB78;
+      --white:      #FFFFFF;
+      --text:       #1A1A1A;
+      --text-muted: #6B6B6B;
+      --radius:     4px;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── Utility ── */
+    .section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--green);
+      margin-bottom: 16px;
+    }
+    .section-title em { font-style: italic; color: var(--green); }
+    .section-subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 520px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 36px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(197,165,88,0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.6);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+    .btn-dark {
+      background: var(--green);
+      color: var(--white);
+    }
+    .btn-dark:hover {
+      background: var(--green-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(26,58,40,0.3);
+    }
+
+    /* ── NAV ── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 24px 0;
+      transition: padding 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+    }
+    #nav.scrolled {
+      padding: 14px 0;
+      background: rgba(26,58,40,0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 24px rgba(0,0,0,0.2);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-logo img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .nav-logo-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--white);
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+    .nav-logo-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { margin-left: 12px; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--green-dark);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .mobile-menu.active {
+      display: flex;
+      opacity: 1;
+    }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--white);
+      letter-spacing: 0.05em;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close {
+      position: absolute;
+      top: 24px; right: 24px;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      background: var(--green-dark);
+    }
+    #hero-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(15,35,24,0.7) 0%,
+        rgba(26,58,40,0.4) 50%,
+        rgba(15,35,24,0.6) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .hero-text { max-width: 640px; }
+    .hero-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-label::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .hero-h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      color: var(--white);
+      font-weight: 300;
+      line-height: 1.08;
+      margin-bottom: 24px;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .hero-p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.8;
+      max-width: 460px;
+      margin-bottom: 36px;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .hero-scroll span {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, rgba(197,165,88,0.8), transparent);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* Mobile hero fallback */
+    @media (max-width: 768px) {
+      #hero-canvas { display: none; }
+      #hero {
+        background: linear-gradient(135deg, var(--green-dark) 0%, var(--green) 50%, #2A5440 100%);
+      }
+    }
+
+    /* ── ABOUT STRIP ── */
+    #about-strip {
+      background: var(--green);
+      padding: 60px 0;
+    }
+    .about-strip-inner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255,255,255,0.1);
+    }
+    .about-stat {
+      background: var(--green);
+      padding: 40px 32px;
+      text-align: center;
+    }
+    .about-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: var(--gold);
+      font-weight: 300;
+      display: block;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .about-stat-label {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      padding: 100px 0;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-images {
+      position: relative;
+      height: 520px;
+    }
+    .about-img-main {
+      position: absolute;
+      top: 0; left: 0;
+      width: 75%;
+      height: 85%;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+    .about-img-accent {
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 55%;
+      height: 55%;
+      object-fit: cover;
+      border-radius: 2px;
+      border: 6px solid var(--cream);
+    }
+    .about-gold-tag {
+      position: absolute;
+      top: 30px; right: -20px;
+      background: var(--gold);
+      color: var(--white);
+      padding: 12px 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+    .about-text .section-label { margin-bottom: 8px; }
+    .about-text .section-title { margin-bottom: 20px; }
+    .about-body {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .about-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .about-features li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+    .about-features li::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ── SERVICES ── */
+    #services {
+      padding: 100px 0;
+      background: var(--cream-dark);
+    }
+    .services-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .services-header .section-subtitle { margin: 0 auto; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+      cursor: pointer;
+      aspect-ratio: 4/3;
+    }
+    .service-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .service-card:hover img { transform: scale(1.06); }
+    .service-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,35,24,0.85) 0%, rgba(15,35,24,0.1) 60%);
+      transition: background 0.4s ease;
+    }
+    .service-card:hover .service-card-overlay {
+      background: linear-gradient(to top, rgba(15,35,24,0.9) 0%, rgba(15,35,24,0.3) 60%);
+    }
+    .service-card-content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 32px;
+      transform: translateY(8px);
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover .service-card-content { transform: translateY(0); }
+    .service-card-tag {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .service-card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--white);
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .service-card-desc {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.6;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.4s ease, max-height 0.4s ease;
+    }
+    .service-card:hover .service-card-desc {
+      opacity: 1;
+      max-height: 80px;
+    }
+
+    /* ── PRICING ── */
+    #pricing {
+      padding: 100px 0;
+    }
+    .pricing-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .pricing-header .section-subtitle { margin: 0 auto; }
+    .pricing-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 48px;
+      border: 1.5px solid var(--green);
+      border-radius: var(--radius);
+      overflow: hidden;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .pricing-tab {
+      padding: 10px 24px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--green);
+      transition: all 0.3s;
+    }
+    .pricing-tab.active {
+      background: var(--green);
+      color: var(--white);
+    }
+    .pricing-tab:not(:last-child) { border-right: 1.5px solid var(--green); }
+    .pricing-panel { display: none; }
+    .pricing-panel.active { display: block; }
+    .pricing-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .pricing-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--cream-dark);
+      gap: 16px;
+    }
+    .pricing-item:last-child { border-bottom: none; }
+    .pricing-name {
+      font-size: 0.88rem;
+      color: var(--text);
+      flex: 1;
+    }
+    .pricing-duration {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .pricing-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--green);
+      font-weight: 500;
+      white-space: nowrap;
+      min-width: 80px;
+      text-align: right;
+    }
+
+    /* ── BOOK CTA ── */
+    #book-cta {
+      background: var(--green);
+      padding: 100px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #book-cta::before {
+      content: 'AVENUE';
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18vw;
+      font-weight: 600;
+      color: rgba(255,255,255,0.03);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      letter-spacing: 0.2em;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .book-cta-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .book-cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      color: var(--white);
+      font-weight: 300;
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+    .book-cta-title em { font-style: italic; }
+    .book-cta-sub {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+    .book-cta-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ── GALLERY ── */
+    #gallery {
+      padding: 100px 0;
+      background: var(--cream-dark);
+    }
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 240px);
+      gap: 12px;
+    }
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 2px;
+    }
+    .gallery-item:first-child {
+      grid-column: span 2;
+      grid-row: span 1;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    /* ── REVIEWS ── */
+    #reviews {
+      padding: 100px 0;
+    }
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .rating-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--green);
+      color: var(--white);
+      padding: 10px 24px;
+      border-radius: 100px;
+      margin-bottom: 48px;
+    }
+    .rating-stars { color: var(--gold); font-size: 1rem; }
+    .rating-text {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .review-card {
+      background: var(--white);
+      border-radius: 2px;
+      padding: 32px;
+      position: relative;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+    }
+    .review-quote {
+      position: absolute;
+      top: 20px; right: 24px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      color: var(--cream-dark);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .review-stars {
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+    .review-text {
+      font-size: 0.85rem;
+      line-height: 1.75;
+      color: var(--text);
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--cream-dark);
+      padding-top: 20px;
+    }
+    .review-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .review-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .review-service {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .review-platform {
+      margin-left: auto;
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      padding: 100px 0;
+      background: var(--cream-dark);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .contact-info { }
+    .contact-info .section-title { margin-bottom: 24px; }
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-icon svg { width: 18px; height: 18px; fill: var(--white); }
+    .contact-detail-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .contact-detail-val {
+      font-size: 0.88rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .contact-map {
+      margin-top: 36px;
+      border-radius: 2px;
+      overflow: hidden;
+      height: 220px;
+    }
+    .contact-map iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: grayscale(30%);
+    }
+    .contact-form-wrap { }
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--green);
+      margin-bottom: 28px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .form-group.full { grid-column: span 2; }
+    .form-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .form-input,
+    .form-textarea,
+    .form-select {
+      padding: 12px 16px;
+      border: 1.5px solid #DDD6CB;
+      border-radius: var(--radius);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      background: var(--white);
+      color: var(--text);
+      transition: border-color 0.3s;
+      outline: none;
+      width: 100%;
+    }
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus {
+      border-color: var(--green);
+    }
+    .form-textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .form-success {
+      display: none;
+      background: #E8F5E9;
+      color: var(--green);
+      padding: 16px;
+      border-radius: var(--radius);
+      font-size: 0.85rem;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* ── FOOTER ── */
+    #footer {
+      background: var(--green-dark);
+      padding: 60px 0 32px;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 48px;
+    }
+    .footer-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--white);
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    .footer-brand-sub {
+      font-size: 0.62rem;
+      color: var(--gold);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .footer-desc {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+      max-width: 260px;
+      margin-bottom: 24px;
+    }
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+    .footer-social-link {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+    .footer-social-link:hover { background: var(--gold); }
+    .footer-social-link svg { width: 16px; height: 16px; fill: var(--white); }
+    .footer-col-title {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.55);
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.35);
+    }
+    .footer-credit {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.05em;
+    }
+    .footer-credit a {
+      color: var(--gold);
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+    .footer-credit a:hover { opacity: 1; }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-images { height: 380px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .about-strip-inner { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .gallery-item:first-child { grid-column: span 2; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+      .pricing-tabs { flex-wrap: wrap; width: 100%; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-btns { flex-direction: column; }
+      .about-images { height: 280px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:first-child { grid-column: span 1; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <img src="https://d375139ucebi94.cloudfront.net/region2/es/76824/logo/c4bf9a24e47e4f6ab94b7d4959889c-avenue-logo-0e1ec52e0c0c43b18a75ace103edc8-booksy.jpeg" alt="Avenue Logo">
+        <div class="nav-logo-text">
+          <span class="nav-logo-name">Avenue</span>
+          <span class="nav-logo-sub">Nails & Hair Studio</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Servicios</a></li>
+        <li><a href="#pricing">Precios</a></li>
+        <li><a href="#gallery">Galería</a></li>
+        <li><a href="#reviews">Opiniones</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+      <a href="https://booksy.com/es-es/76824_avenue-nails-hair-studio_salon-de-unas_58087_valencia?do=invite&utm_content=link_in_bio&utm_medium=social&utm_source=ig" target="_blank" class="btn btn-primary nav-cta" style="padding:10px 22px;font-size:0.65rem;">
+        Reservar Cita
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose">✕</button>
+    <a href="#services" onclick="closeMobile()">Servicios</a>
+    <a href="#pricing" onclick="closeMobile()">Precios</a>
+    <a href="#gallery" onclick="closeMobile()">Galería</a>
+    <a href="#reviews" onclick="closeMobile()">Opiniones</a>
+    <a href="#contact" onclick="closeMobile()">Contacto</a>
+    <a href="https://booksy.com/es-es/76824_avenue-nails-hair-studio_salon-de-unas_58087_valencia?do=invite&utm_content=link_in_bio&utm_medium=social&utm_source=ig" target="_blank" class="btn btn-primary" style="margin-top:16px;">Reservar Cita</a>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-label">Valencia · Calle Joaquín Costa, 41</div>
+        <h1 class="hero-h1">
+          Belleza que<br>
+          <em>habla por ti</em>
+        </h1>
+        <p class="hero-p">
+          Salón premium de uñas y peluquería en el corazón de Valencia.
+          Especialistas en manicura, pedicura, extensiones y coloración capilar.
+        </p>
+        <div class="hero-btns">
+          <a href="https://booksy.com/es-es/76824_avenue-nails-hair-studio_salon-de-unas_58087_valencia?do=invite&utm_content=link_in_bio&utm_medium=social&utm_source=ig" target="_blank" class="btn btn-primary">
+            Reservar Ahora
+          </a>
+          <a href="#services" class="btn btn-outline">Ver Servicios</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ── STATS ── -->
+  <div id="about-strip">
+    <div class="container">
+      <div class="about-strip-inner">
+        <div class="about-stat reveal">
+          <span class="about-stat-num">4.9★</span>
+          <span class="about-stat-label">Valoración Media</span>
+        </div>
+        <div class="about-stat reveal">
+          <span class="about-stat-num">138+</span>
+          <span class="about-stat-label">Reseñas Verificadas</span>
+        </div>
+        <div class="about-stat reveal">
+          <span class="about-stat-num">Mar–Sáb</span>
+          <span class="about-stat-label">10:00 – 19:00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ABOUT ── -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-images reveal-left">
+          <img class="about-img-main"
+            src="https://d375139ucebi94.cloudfront.net/region2/es/76824/biz_photo/61c7a83d9e4f43c29834f887053329-avenue-biz-photo-426f40439acb43a6a4da4522057d1e-booksy.jpeg"
+            alt="Avenue Nails Studio interior">
+          <img class="about-img-accent"
+            src="https://d375139ucebi94.cloudfront.net/region2/es/76824/inspiration/d277f2cae1e4492882ce8486935989-avenue-nails-hair-studio-inspiration-1eace5d4988244a488d40ef831ff98-booksy.jpeg"
+            alt="Nail art detail">
+          <div class="about-gold-tag">Since 2024</div>
+        </div>
+        <div class="about-text reveal-right">
+          <div class="section-label">Sobre Nosotros</div>
+          <h2 class="section-title">Tu espacio de <em>belleza</em> en Valencia</h2>
+          <p class="about-body">
+            En Avenue Nails & Hair Studio creemos que cada visita debe ser una experiencia.
+            Nuestro equipo de profesionales especializadas combina técnica impecable con
+            un ambiente cuidado al detalle para que salgas sintiéndote exactamente
+            como mereces.
+          </p>
+          <p class="about-body">
+            Ubicadas en el corazón del Eixample valenciano, ofrecemos servicios de
+            manicura, pedicura, extensiones de uñas y peluquería profesional,
+            siempre con los mejores productos del mercado.
+          </p>
+          <ul class="about-features">
+            <li>Utensilios esterilizados en cada uso</li>
+            <li>Productos de alta gama (Luna, Semilac y más)</li>
+            <li>Equipo multilingüe — español, inglés, ruso</li>
+            <li>Reserva online disponible 24/7</li>
+          </ul>
+          <a href="https://booksy.com/es-es/76824_avenue-nails-hair-studio_salon-de-unas_58087_valencia?do=invite&utm_content=link_in_bio&utm_medium=social&utm_source=ig" target="_blank" class="btn btn-dark">Conoce el Salón</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ── -->
+  <section id="services">
+    <div class="container">
+      <div class="services-header reveal">
+        <div class="section-label">Lo que ofrecemos</div>
+        <h2 class="section-title">Nuestros <em>Servicios</em></h2>
+        <p class="section-subtitle">Desde la manicura perfecta hasta el corte que siempre quisiste. Todo en un solo lugar.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <img src="https://d375139ucebi94.cloudfront.net/region2/es/76824/inspiration/1cb346ef6d9044a39b35579ac5da9c-avenue-nails-hair-studio-inspiration-674b1b766d1242248057a723df6773-booksy.jpeg" alt="Manicura">
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <div class="service-card-tag">Uñas de Manos</div>
+            <div class="service-card-title">Manicura</div>
+            <div class="service-card-desc">Higiénica, semipermanente, japonesa, extensiones y diseños personalizados. Desde €18.</div>
+          </div>
+        </div>
+        <div class="service-card reveal">
+          <img src="https://d375139ucebi94.cloudfront.net/region2/es/76824/inspiration/9a14bda92db4462d8090e642f4a246-avenue-nails-hair-studio-inspiration-f820968d62544d129007b38052214d-booksy.jpeg" alt="Pedicura">
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <div class="service-card-tag">Uñas de Pies</div>
+            <div class="service-card-title">Pedicura</div>
+            <div class="service-card-desc">Completa, express, japonesa y masaje de pies. Con esmaltado normal o semipermanente. Desde €24.</div>
+          </div>
+        </div>
+        <div class="service-card reveal">
+          <img src="https://d375139ucebi94.cloudfront.net/region2/es/76824/inspiration/4edbac5a684d444ab0439b9489ebcd-avenue-salon-de-unas-y-masaje-inspiration-d68a9f8c074742a189092e2419dcc9-booksy.jpeg" alt="Peluquería">
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <div class="service-card-tag">Cabello</div>
+            <div class="service-card-title">Peluquería</div>
+            <div class="service-card-desc">Corte, tinte, balayage, airtouch y mechas. Coloristas expertas para tu transformación capilar.</div>
+          </div>
+        </div>
+        <div class="service-card reveal">
+          <img src="https://d375139ucebi94.cloudfront.net/region2/es/76824/inspiration/a3cd95a7e42b4136ba293b62f76693-avenue-salon-de-unas-y-masaje-inspiration-166a53a7292949d688045ce4616ab2-booksy.jpeg" alt="Pack 4 Manos">
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <div class="service-card-tag">Combinado</div>
+            <div class="service-card-title">Pack 4 Manos</div>
+            <div class="service-card-desc">Manicura + pedicura en una sola sesión. La experiencia completa para manos y pies perfectos. Desde €75.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRICING ── -->
+  <section id="pricing">
+    <div class="container">
+      <div class="pricing-header reveal">
+        <div class="section-label">Tarifas</div>
+        <h2 class="section-title">Precios <em>transparentes</em></h2>
+        <p class="section-subtitle">Sin sorpresas. Calidad premium a precios justos.</p>
+      </div>
+
+      <div class="pricing-tabs">
+        <button class="pricing-tab active" data-tab="manicura">Manicura</button>
+        <button class="pricing-tab" data-tab="pedicura">Pedicura</button>
+        <button class="pricing-tab" data-tab="packs">Pack 4 Manos</button>
+        <button class="pricing-tab" data-tab="pelo">Peluquería</button>
+      </div>
+
+      <!-- MANICURA -->
+      <div class="pricing-panel active" id="tab-manicura">
+        <div class="pricing-list">
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Express Esmalte Normal</span>
+            <span class="pricing-duration">40 min</span>
+            <span class="pricing-price">18 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Express Semipermanente</span>
+            <span class="pricing-duration">45 min</span>
+            <span class="pricing-price">25 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Higiénica sin Esmalte</span>
+            <span class="pricing-duration">1h</span>
+            <span class="pricing-price">25 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Completa Esmalte Normal</span>
+            <span class="pricing-duration">1h 15min</span>
+            <span class="pricing-price">30 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Completa Semipermanente</span>
+            <span class="pricing-duration">1h 45min</span>
+            <span class="pricing-price">40 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Japonesa</span>
+            <span class="pricing-duration">1h 30min</span>
+            <span class="pricing-price">38 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Refuerzo Semi (uñas cortas)</span>
+            <span class="pricing-duration">2h 15min</span>
+            <span class="pricing-price">44 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Refuerzo Semi (uñas largas)</span>
+            <span class="pricing-duration">2h 30min</span>
+            <span class="pricing-price">53 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Extensión</span>
+            <span class="pricing-duration">3h</span>
+            <span class="pricing-price">65 €+</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Manicura Infantil (5–12 años)</span>
+            <span class="pricing-duration">30 min</span>
+            <span class="pricing-price">10 €</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PEDICURA -->
+      <div class="pricing-panel" id="tab-pedicura">
+        <div class="pricing-list">
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Express Esmalte Normal</span>
+            <span class="pricing-duration">40 min</span>
+            <span class="pricing-price">24 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Express Semipermanente</span>
+            <span class="pricing-duration">40 min</span>
+            <span class="pricing-price">28 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Completa sin Esmalte</span>
+            <span class="pricing-duration">1h</span>
+            <span class="pricing-price">40 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Completa Esmalte Normal</span>
+            <span class="pricing-duration">1h 30min</span>
+            <span class="pricing-price">45 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Completa Semipermanente</span>
+            <span class="pricing-duration">1h 45min</span>
+            <span class="pricing-price">55 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Completa con Japonesa</span>
+            <span class="pricing-duration">1h 30min</span>
+            <span class="pricing-price">50 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Solo Talones</span>
+            <span class="pricing-duration">20 min</span>
+            <span class="pricing-price">20 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Masaje de Pies</span>
+            <span class="pricing-duration">10 min</span>
+            <span class="pricing-price">10 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Pedicura Infantil</span>
+            <span class="pricing-duration">30 min</span>
+            <span class="pricing-price">10 €</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PACKS -->
+      <div class="pricing-panel" id="tab-packs">
+        <div class="pricing-list">
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Sin esmalte + Sin esmalte</span>
+            <span class="pricing-duration">1h</span>
+            <span class="pricing-price">75 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Esmalte Normal + Esmalte Normal</span>
+            <span class="pricing-duration">1h 30min</span>
+            <span class="pricing-price">85 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Semi + Semi</span>
+            <span class="pricing-duration">1h 45min</span>
+            <span class="pricing-price">105 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Japonesa + Japonesa</span>
+            <span class="pricing-duration">1h 30min</span>
+            <span class="pricing-price">98 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Semi + Japonesa</span>
+            <span class="pricing-duration">1h 45min</span>
+            <span class="pricing-price">100 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Refuerzo + Semi</span>
+            <span class="pricing-duration">2h 15min</span>
+            <span class="pricing-price">109 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Higiénico Masculino (4 Manos)</span>
+            <span class="pricing-duration">1h 20min</span>
+            <span class="pricing-price">80 €</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PELO -->
+      <div class="pricing-panel" id="tab-pelo">
+        <div class="pricing-list">
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Corte Mujer (pelo corto/medio)</span>
+            <span class="pricing-duration">1h</span>
+            <span class="pricing-price">40 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Corte Mujer (pelo largo)</span>
+            <span class="pricing-duration">1h</span>
+            <span class="pricing-price">60 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Corte Caballero</span>
+            <span class="pricing-duration">1h</span>
+            <span class="pricing-price">30 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Lavado y Peinado</span>
+            <span class="pricing-duration">1h</span>
+            <span class="pricing-price">30 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Tinte Raíz</span>
+            <span class="pricing-duration">2h</span>
+            <span class="pricing-price">60 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Color y Matiz (pelo corto/medio)</span>
+            <span class="pricing-duration">2h 30min</span>
+            <span class="pricing-price">80 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Color y Matiz (pelo largo)</span>
+            <span class="pricing-duration">2h 30min</span>
+            <span class="pricing-price">100 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Mechas / Balayage / Contouring</span>
+            <span class="pricing-duration">3h 30min</span>
+            <span class="pricing-price">120 €+</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Airtouch (pelo corto/medio)</span>
+            <span class="pricing-duration">4h</span>
+            <span class="pricing-price">200 €</span>
+          </div>
+          <div class="pricing-item reveal">
+            <span class="pricing-name">Airtouch (pelo largo)</span>
+            <span class="pricing-duration">4h</span>
+            <span class="pricing-price">300 €</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BOOK CTA ── -->
+  <section id="book-cta">
+    <div class="container">
+      <div class="book-cta-label">Reserva Online</div>
+      <h2 class="book-cta-title">¿Lista para tu <em>transformación</em>?</h2>
+      <p class="book-cta-sub">
+        Agenda tu cita en minutos desde cualquier dispositivo.<br>
+        Disponibilidad en tiempo real · Sin esperas · Confirmación inmediata.
+      </p>
+      <div class="book-cta-btns">
+        <a href="https://booksy.com/es-es/76824_avenue-nails-hair-studio_salon-de-unas_58087_valencia?do=invite&utm_content=link_in_bio&utm_medium=social&utm_source=ig" target="_blank" class="btn btn-primary" style="padding:16px 44px;font-size:0.78rem;">
+          Reservar en Booksy
+        </a>
+        <a href="tel:+34615010242" class="btn btn-outline" style="padding:16px 44px;font-size:0.78rem;">
+          📞  615 010 242
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GALLERY ── -->
+  <section id="gallery">
+    <div class="container">
+      <div class="gallery-header reveal">
+        <div class="section-label">Galería</div>
+        <h2 class="section-title">Nuestro <em>trabajo</em></h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item reveal">
+          <img src="https://d375139ucebi94.cloudfront.net/region2/es/76824/inspiration/20825a1a9cf941b9a64041a0b439ec-avenue-salon-de-unas-y-masaje-inspiration-a4d079daeb384abbb9628ac42c1c30-booksy.jpeg" alt="Nail work">
+        </div>
+        <div class="gallery-item reveal">
+          <img src="https://d375139ucebi94.cloudfront.net/region2/es/76824/inspiration/9a14bda92db4462d8090e642f4a246-avenue-nails-hair-studio-inspiration-f820968d62544d129007b38052214d-booksy.jpeg" alt="Nail design">
+        </div>
+        <div class="gallery-item reveal">
+          <img src="https://d375139ucebi94.cloudfront.net/region2/es/76824/inspiration/1cb346ef6d9044a39b35579ac5da9c-avenue-nails-hair-studio-inspiration-674b1b766d1242248057a723df6773-booksy.jpeg" alt="Hair work">
+        </div>
+        <div class="gallery-item reveal">
+          <img src="https://d375139ucebi94.cloudfront.net/region2/es/76824/inspiration/4edbac5a684d444ab0439b9489ebcd-avenue-salon-de-unas-y-masaje-inspiration-d68a9f8c074742a189092e2419dcc9-booksy.jpeg" alt="Nail art">
+        </div>
+        <div class="gallery-item reveal">
+          <img src="https://d375139ucebi94.cloudfront.net/region2/es/76824/inspiration/a3cd95a7e42b4136ba293b62f76693-avenue-salon-de-unas-y-masaje-inspiration-166a53a7292949d688045ce4616ab2-booksy.jpeg" alt="Beauty">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── REVIEWS ── -->
+  <section id="reviews">
+    <div class="container">
+      <div class="reviews-header reveal">
+        <div class="section-label">Opiniones</div>
+        <h2 class="section-title">Lo que dicen <em>nuestras clientas</em></h2>
+        <div style="display:flex;justify-content:center;margin-top:20px;">
+          <div class="rating-badge">
+            <span class="rating-stars">★★★★★</span>
+            <span class="rating-text">4.9 / 5 · 138 reseñas verificadas en Booksy</span>
+          </div>
+        </div>
+      </div>
+      <div class="reviews-grid">
+
+        <div class="review-card reveal">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            En mi primera visita la impresión fue excelente y la manicura quedó perfecta. Servicio totalmente puntual, utensilios desinfectados en cada uso. Me ofrecieron café, refrescos… ¡Una grata experiencia. Sin duda repetiré!
+          </p>
+          <div class="review-author">
+            <div class="review-avatar">E</div>
+            <div>
+              <div class="review-name">Elvira</div>
+              <div class="review-service">Manicura Completa</div>
+            </div>
+            <div class="review-platform">Booksy ✓</div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            Llevo viniendo a este salón ya varias veces y siempre me encanta. Todos los profesionales son expertos, hacen la manicura de forma muy cuidadosa y el gel dura un mes entero sin astillas ni grietas.
+          </p>
+          <div class="review-author">
+            <div class="review-avatar">G</div>
+            <div>
+              <div class="review-name">Galina</div>
+              <div class="review-service">Manicura Semi</div>
+            </div>
+            <div class="review-platform">Booksy ✓</div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            Magnífico salón de uñas y atención excelente. El ambiente es precioso y el resultado de mi manicura superó todas mis expectativas. ¡Muy recomendable!
+          </p>
+          <div class="review-author">
+            <div class="review-avatar">M</div>
+            <div>
+              <div class="review-name">Marta Tena</div>
+              <div class="review-service">Manicura Semi</div>
+            </div>
+            <div class="review-platform">Booksy ✓</div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            Muy buen trabajo, de verdad. La atención fue excelente desde el primer momento. Se nota que cuidan cada detalle. ¡Volveré sin duda!
+          </p>
+          <div class="review-author">
+            <div class="review-avatar">P</div>
+            <div>
+              <div class="review-name">Pilar</div>
+              <div class="review-service">Manicura Higiénica</div>
+            </div>
+            <div class="review-platform">Booksy ✓</div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            Perfecto! El resultado es increíble, duradero y el equipo es super profesional. El salón tiene un ambiente muy acogedor. Ya tengo mi próxima cita reservada.
+          </p>
+          <div class="review-author">
+            <div class="review-avatar">M</div>
+            <div>
+              <div class="review-name">Marika</div>
+              <div class="review-service">Manicura Semi</div>
+            </div>
+            <div class="review-platform">Booksy ✓</div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div class="review-quote">"</div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            Todo fue perfecto! Gracias al equipo. Me encantó la dedicación y el cuidado con el que trabajan. El resultado superó mis expectativas. ¡Totalmente recomendado!
+          </p>
+          <div class="review-author">
+            <div class="review-avatar">A</div>
+            <div>
+              <div class="review-name">Alina</div>
+              <div class="review-service">Manicura Semi</div>
+            </div>
+            <div class="review-platform">Booksy ✓</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info reveal-left">
+          <div class="section-label">Encuéntranos</div>
+          <h2 class="section-title">Visítanos en <em>Valencia</em></h2>
+
+          <div class="contact-detail">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Dirección</div>
+              <div class="contact-detail-val">Calle Joaquín Costa, 41<br>46005 Valencia, España</div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Teléfono</div>
+              <div class="contact-detail-val"><a href="tel:+34615010242" style="color:var(--text);">615 010 242</a></div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Horario</div>
+              <div class="contact-detail-val">Martes – Sábado<br>10:00 – 19:00</div>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2m-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 011.25 1.25A1.25 1.25 0 0117.25 8 1.25 1.25 0 0116 6.75a1.25 1.25 0 011.25-1.25M12 7a5 5 0 015 5 5 5 0 01-5 5 5 5 0 01-5-5 5 5 0 015-5m0 2a3 3 0 00-3 3 3 3 0 003 3 3 3 0 003-3 3 3 0 00-3-3z"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Instagram</div>
+              <div class="contact-detail-val"><a href="https://www.instagram.com/avenue_valencia/" target="_blank" style="color:var(--green);">@avenue_valencia</a></div>
+            </div>
+          </div>
+
+          <div class="contact-map">
+            <iframe
+              src="https://maps.google.com/maps?q=Calle+Joaquin+Costa+41,+46005+Valencia,+Spain&output=embed"
+              allowfullscreen
+              loading="lazy"
+              title="Avenue Nails & Hair Studio — Valencia">
+            </iframe>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap reveal-right">
+          <h3 class="form-title">Envíanos un <em>mensaje</em></h3>
+          <form id="contact-form" action="https://formspree.io/f/mzdjbvpp" method="POST">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="fname">Nombre</label>
+                <input class="form-input" type="text" id="fname" name="nombre" placeholder="Tu nombre" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="femail">Email</label>
+                <input class="form-input" type="email" id="femail" name="email" placeholder="tu@email.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fphone">Teléfono (opcional)</label>
+              <input class="form-input" type="tel" id="fphone" name="telefono" placeholder="+34 6XX XXX XXX">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fservice">Servicio de interés</label>
+              <select class="form-select" id="fservice" name="servicio">
+                <option value="">Selecciona un servicio</option>
+                <option>Manicura</option>
+                <option>Pedicura</option>
+                <option>Pack 4 Manos (Mani + Pedi)</option>
+                <option>Peluquería — Corte</option>
+                <option>Peluquería — Color / Tinte</option>
+                <option>Balayage / Airtouch / Mechas</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fmsg">Mensaje</label>
+              <textarea class="form-textarea" id="fmsg" name="mensaje" placeholder="Cuéntanos en qué podemos ayudarte..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-dark" style="width:100%;padding:15px;">
+              Enviar Mensaje
+            </button>
+            <div class="form-success" id="form-success">
+              ✓ Mensaje enviado. ¡Te contactaremos pronto!
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand-name">Avenue</div>
+          <div class="footer-brand-sub">Nails & Hair Studio</div>
+          <p class="footer-desc">
+            Salón premium de uñas y peluquería en Valencia. Donde la belleza se convierte en experiencia.
+          </p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/avenue_valencia/" target="_blank" class="footer-social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2m-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 011.25 1.25A1.25 1.25 0 0117.25 8 1.25 1.25 0 0116 6.75a1.25 1.25 0 011.25-1.25M12 7a5 5 0 015 5 5 5 0 01-5 5 5 5 0 01-5-5 5 5 0 015-5m0 2a3 3 0 00-3 3 3 3 0 003 3 3 3 0 003-3 3 3 0 00-3-3z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Servicios</div>
+          <ul class="footer-links">
+            <li><a href="#services">Manicura</a></li>
+            <li><a href="#services">Pedicura</a></li>
+            <li><a href="#services">Pack 4 Manos</a></li>
+            <li><a href="#services">Peluquería</a></li>
+            <li><a href="#pricing">Ver todos los precios</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Contacto</div>
+          <ul class="footer-links">
+            <li><a href="#">Calle Joaquín Costa, 41</a></li>
+            <li><a href="#">46005 Valencia</a></li>
+            <li><a href="tel:+34615010242">615 010 242</a></li>
+            <li><a href="#">Mar–Sáb · 10:00–19:00</a></li>
+            <li style="margin-top:16px;">
+              <a href="https://booksy.com/es-es/76824_avenue-nails-hair-studio_salon-de-unas_58087_valencia?do=invite&utm_content=link_in_bio&utm_medium=social&utm_source=ig" target="_blank" class="btn btn-primary" style="padding:10px 20px;font-size:0.65rem;">
+                Reservar Cita
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2025 Avenue Nails & Hair Studio. Todos los derechos reservados.</span>
+        <span class="footer-credit">Diseño web por <a href="https://www.instagram.com/daciscurtu/" target="_blank">Daci Scurtu</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Three.js Hero ──
+    (function() {
+      var isMobile = window.innerWidth <= 768;
+      if (isMobile) return;
+
+      var canvas = document.getElementById('hero-canvas');
+      var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      var scene = new THREE.Scene();
+      var camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.z = 50;
+
+      // Particle system
+      var particleCount = 180;
+      var geometry = new THREE.BufferGeometry();
+      var positions = new Float32Array(particleCount * 3);
+      var sizes = new Float32Array(particleCount);
+      var colors = new Float32Array(particleCount * 3);
+
+      var goldColor = new THREE.Color(0xC5A558);
+      var greenColor = new THREE.Color(0x2A5440);
+      var whiteColor = new THREE.Color(0xF5F0E8);
+
+      for (var i = 0; i < particleCount; i++) {
+        positions[i * 3]     = (Math.random() - 0.5) * 120;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 80;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 60;
+        sizes[i] = Math.random() * 2.5 + 0.5;
+
+        var colorChoice = Math.random();
+        var col = colorChoice < 0.5 ? goldColor : colorChoice < 0.8 ? greenColor : whiteColor;
+        colors[i * 3]     = col.r;
+        colors[i * 3 + 1] = col.g;
+        colors[i * 3 + 2] = col.b;
+      }
+
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+      geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+      var material = new THREE.PointsMaterial({
+        size: 0.8,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.75,
+        sizeAttenuation: true
+      });
+
+      var particles = new THREE.Points(geometry, material);
+      scene.add(particles);
+
+      // Floating spheres
+      var sphereGroup = new THREE.Group();
+      var sphereData = [
+        { r: 3, x: -20, y: 12, z: -10, color: 0x1A3A28, speed: 0.4 },
+        { r: 1.5, x: 25, y: -8, z: -5, color: 0xC5A558, speed: 0.6 },
+        { r: 2, x: 15, y: 18, z: -20, color: 0x2A5440, speed: 0.35 },
+        { r: 1, x: -30, y: -15, z: 5, color: 0xD4BB78, speed: 0.7 },
+        { r: 4, x: -10, y: -20, z: -30, color: 0x0F2318, speed: 0.25 },
+        { r: 1.2, x: 35, y: 5, z: -15, color: 0xC5A558, speed: 0.55 },
+      ];
+
+      sphereData.forEach(function(d) {
+        var geo = new THREE.SphereGeometry(d.r, 16, 16);
+        var mat = new THREE.MeshStandardMaterial({
+          color: d.color,
+          transparent: true,
+          opacity: 0.35,
+          roughness: 0.3,
+          metalness: 0.7
+        });
+        var mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(d.x, d.y, d.z);
+        mesh.userData.speed = d.speed;
+        mesh.userData.originY = d.y;
+        mesh.userData.originX = d.x;
+        sphereGroup.add(mesh);
+      });
+      scene.add(sphereGroup);
+
+      // Lighting
+      var ambient = new THREE.AmbientLight(0xffffff, 0.4);
+      scene.add(ambient);
+      var pointLight1 = new THREE.PointLight(0xC5A558, 1.5, 100);
+      pointLight1.position.set(20, 20, 20);
+      scene.add(pointLight1);
+      var pointLight2 = new THREE.PointLight(0x2A5440, 1, 80);
+      pointLight2.position.set(-20, -10, 10);
+      scene.add(pointLight2);
+
+      var clock = new THREE.Clock();
+      var mouse = { x: 0, y: 0 };
+      document.addEventListener('mousemove', function(e) {
+        mouse.x = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouse.y = -(e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        var t = clock.getElapsedTime();
+
+        particles.rotation.y = t * 0.02;
+        particles.rotation.x = t * 0.01;
+
+        sphereGroup.children.forEach(function(mesh) {
+          var s = mesh.userData.speed;
+          mesh.position.y = mesh.userData.originY + Math.sin(t * s) * 2.5;
+          mesh.position.x = mesh.userData.originX + Math.cos(t * s * 0.7) * 1.5;
+          mesh.rotation.x = t * s * 0.3;
+          mesh.rotation.z = t * s * 0.2;
+        });
+
+        camera.position.x += (mouse.x * 8 - camera.position.x) * 0.03;
+        camera.position.y += (mouse.y * 5 - camera.position.y) * 0.03;
+        camera.lookAt(scene.position);
+
+        pointLight1.position.x = Math.sin(t * 0.5) * 30;
+        pointLight1.position.y = Math.cos(t * 0.4) * 20;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('resize', function() {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    })();
+
+    // ── Nav scroll ──
+    var nav = document.getElementById('nav');
+    window.addEventListener('scroll', function() {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Hamburger ──
+    var hamburger = document.getElementById('hamburger');
+    var mobileMenu = document.getElementById('mobileMenu');
+    var mobileClose = document.getElementById('mobileClose');
+
+    hamburger.addEventListener('click', function() {
+      hamburger.classList.add('open');
+      mobileMenu.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+
+    function closeMobile() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    mobileClose.addEventListener('click', closeMobile);
+    mobileMenu.addEventListener('click', function(e) {
+      if (e.target === mobileMenu) closeMobile();
+    });
+
+    // ── Pricing tabs ──
+    var tabs = document.querySelectorAll('.pricing-tab');
+    tabs.forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        tabs.forEach(function(t) { t.classList.remove('active'); });
+        tab.classList.add('active');
+        var panels = document.querySelectorAll('.pricing-panel');
+        panels.forEach(function(p) { p.classList.remove('active'); });
+        document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ── Formspree AJAX ──
+    var form = document.getElementById('contact-form');
+    var successMsg = document.getElementById('form-success');
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var btn = form.querySelector('button[type="submit"]');
+        btn.textContent = 'Enviando…';
+        btn.disabled = true;
+        fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        }).then(function(res) {
+          if (res.ok) {
+            form.reset();
+            successMsg.style.display = 'block';
+            btn.textContent = '✓ Enviado';
+          } else {
+            btn.textContent = 'Enviar Mensaje';
+            btn.disabled = false;
+          }
+        }).catch(function() {
+          btn.textContent = 'Enviar Mensaje';
+          btn.disabled = false;
+        });
+      });
+    }
+
+    // ── GSAP ScrollTrigger ──
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Reveal elements
+    gsap.utils.toArray('.reveal').forEach(function(el) {
+      gsap.fromTo(el,
+        { opacity: 0, y: 35 },
+        {
+          opacity: 1, y: 0, duration: 0.8, ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' }
+        }
+      );
+    });
+    gsap.utils.toArray('.reveal-left').forEach(function(el) {
+      gsap.fromTo(el,
+        { opacity: 0, x: -45 },
+        {
+          opacity: 1, x: 0, duration: 0.9, ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
+        }
+      );
+    });
+    gsap.utils.toArray('.reveal-right').forEach(function(el) {
+      gsap.fromTo(el,
+        { opacity: 0, x: 45 },
+        {
+          opacity: 1, x: 0, duration: 0.9, ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
+        }
+      );
+    });
+
+    // Hero entrance
+    gsap.from('.hero-label', { opacity: 0, y: 20, duration: 0.7, delay: 0.4, ease: 'power2.out' });
+    gsap.from('.hero-h1', { opacity: 0, y: 30, duration: 0.8, delay: 0.6, ease: 'power2.out' });
+    gsap.from('.hero-p', { opacity: 0, y: 20, duration: 0.7, delay: 0.85, ease: 'power2.out' });
+    gsap.from('.hero-btns', { opacity: 0, y: 20, duration: 0.7, delay: 1.05, ease: 'power2.out' });
+    gsap.from('.hero-scroll', { opacity: 0, duration: 0.8, delay: 1.5 });
+
+    // Book CTA parallax
+    gsap.to('#book-cta::before', {
+      scrollTrigger: { trigger: '#book-cta', scrub: true },
+      x: -30
+    });
+
+    // Stagger review cards
+    gsap.utils.toArray('.review-card').forEach(function(card, i) {
+      gsap.fromTo(card,
+        { opacity: 0, y: 30 },
+        {
+          opacity: 1, y: 0, duration: 0.6, delay: i * 0.1, ease: 'power2.out',
+          scrollTrigger: { trigger: '#reviews', start: 'top 75%', toggleActions: 'play none none none' }
+        }
+      );
+    });
+  </script>
+</body>
+</html>
